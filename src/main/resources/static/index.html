@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Sinh viên</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 50px;
+            background: #f0f2f5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        .controls {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Danh sách sinh viên</h2>
+    <div class="controls">
+        <button onclick="fetchData('/api/students')">Tất cả</button>
+        <button onclick="fetchData('/api/students/high-gpa')">GPA >= 3.2</button>
+        <button onclick="fetchData('/api/students/major/cntt')">CNTT (Sắp xếp GPA)</button>
+    </div>
+    <table id="target">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên</th>
+                <th>Tuổi</th>
+                <th>GPA</th>
+                <th>Ngành</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <script>
+        function fetchData(url) {
+            fetch(url).then(res => res.json()).then(data => {
+                const tbody = document.querySelector("#target tbody");
+                tbody.innerHTML = data.map(s => `<tr><td>${s.id}</td><td>${s.name}</td><td>${s.age}</td><td>${s.gpa}</td><td>${s.major}</td></tr>`).join('');
+            });
+        }
+        window.onload = () => fetchData('/api/students');
+    </script>
+</body>
+
+</html>
